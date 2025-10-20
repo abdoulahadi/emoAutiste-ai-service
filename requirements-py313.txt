@@ -1,0 +1,19 @@
+# Version simplifiée pour Python 3.13 (sans MediaPipe)
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+pydantic>=2.4.0
+pydantic-settings>=2.0.3
+opencv-python-headless>=4.8.1.78
+numpy>=1.26.0
+Pillow>=10.1.0
+python-dotenv>=1.0.0
+pytest>=7.4.0
+pytest-asyncio>=0.21.1
+httpx>=0.25.0
+psutil>=5.9.6
+requests>=2.31.0
+
+# ML packages
+tensorflow>=2.15.0
+deepface>=0.0.75

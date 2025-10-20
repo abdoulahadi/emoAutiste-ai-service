@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+opencv-python-headless
+numpy
+Pillow
+python-dotenv
+pytest
+pytest-asyncio
+httpx
+psutil
+requests
+tensorflow
+deepface

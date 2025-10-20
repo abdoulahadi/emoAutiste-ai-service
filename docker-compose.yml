@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  emotion-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: emotion-api
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=${API_KEY}
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - API_RELOAD=false
+      - MODEL_CACHE_DIR=/app/ml_models
+      - EMOTION_MODEL_NAME=Emotion
+      - USE_GPU=false
+      - MAX_WORKERS=4
+      - ENABLE_MODEL_CACHE=true
+      - LOG_LEVEL=INFO
+      - LOG_FORMAT=json
+      - MAX_IMAGE_SIZE_MB=5
+      - TARGET_IMAGE_SIZE=224
+    volumes:
+      - ./ml_models:/app/ml_models
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
+
+networks:
+  default:
+    name: emotion-api-network
